@@ -1,12 +1,13 @@
 [versions]
 minecraft = "1.21.1"
-neoForge = "21.1.241"
-kotlinforforge = "5.9.0"
-anvillib = "2.0.0+snapshot.+"
-anvilcraft = "1.6.0+snapshot.+"
-ageratum = "0.0.1+build.+"
-modDevGradle = "2.0.142"
-lombok = "8.7.1"
+neoForge = "21.1.263"
+kotlin = "2.4.21"
+kotlinforforge = "5.13.0"
+anvillib = "2.0.1+snapshot.714"
+anvilcraft = "1.6.1+build.3128"
+ageratum = "1.0.0"
+modDevGradle = "2.0.147"
+lombok = "9.2.0"
 
 [libraries]
 kotlinforforge = { group = "thedarkcolour", name = "kotlinforforge-neoforge", version.ref = "kotlinforforge" }
@@ -17,5 +18,7 @@ anvilcraft = { group = "dev.dubhe", name = "anvilcraft-neoforge-1.21.1", version
 ageratum = { group = "dev.anvilcraft.resource", name = "ageratum-neoforge-1.21.1", version.ref = "ageratum" }
 
 [plugins]
+kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlinLombok = { id = "org.jetbrains.kotlin.plugin.lombok", version.ref = "kotlin" }
 modDevGradle = { id = "net.neoforged.moddev", version.ref = "modDevGradle" }
 lombok = { id = "io.freefair.lombok", version.ref = "lombok" }

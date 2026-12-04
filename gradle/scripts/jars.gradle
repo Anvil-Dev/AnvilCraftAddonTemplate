@@ -1,14 +1,24 @@
 tasks.register('sourcesJar', Jar) {
+    from sourceSets.main.kotlin
     from delombok.outputs.files
     dependsOn delombok
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     archiveClassifier = "sources"
 }
 
 jar {
-    from(project.file("LICENSE"))
-    from(project.file("ASSETS_LICENSE"))
-    from(project.file("README.md"))
-    from(project.file("README_en.md"))
+    from(project.file("LICENSE")) {
+        rename { "${it}_${mod_id}" }
+    }
+    from(project.file("ASSETS_LICENSE")) {
+        rename { "${it}_${mod_id}" }
+    }
+    from(project.file("README.md")) {
+        rename { "${it}_${mod_id}" }
+    }
+    from(project.file("README_en.md")) {
+        rename { "${it}_${mod_id}" }
+    }
 }
 
 base {
