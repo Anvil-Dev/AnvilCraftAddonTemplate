@@ -12,7 +12,10 @@ import static dev.anvilcraft.addon.template.AnvilCraftAddonTemplate.REGISTRUM;
 @EventBusSubscriber(modid = AnvilCraftAddonTemplate.MOD_ID)
 public class AddonDatagen {
     @SubscribeEvent
-    public static void gatherData(GatherDataEvent event) {}
+    public static void gatherData(GatherDataEvent.Client event) {}
+
+    @SubscribeEvent
+    public static void gatherData(GatherDataEvent.Server event) {}
 
     /**
      * 初始化生成器

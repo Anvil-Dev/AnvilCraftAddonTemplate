@@ -30,7 +30,7 @@ public class AddonItemGroups {
                     "AnvilCraft: Addon Template"
                 )
             )
-            .withTabsBefore(ModItemGroups.ANVILCRAFT_BUILD_BLOCK.getId())
+            .withTabsBefore(ModItemGroups.ANVILCRAFT_BUILDING_BLOCKS.getId())
             .build()
     );
 

@@ -88,7 +88,7 @@ jobs:
           maven-repos: |
             https://server.cjsah.net:1002/maven/releases/
           maven-mods: |
-            dev.anvilcraft.lib:anvillib-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_anvillib }}
+            dev.anvilcraft.lib:anvillib-neoforge-26.1:${{ steps.versions.outputs.versions_anvillib }}
             dev.anvilcraft.resource:ageratum-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_ageratum }}
             dev.dubhe:anvilcraft-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_anvilcraft }}
           quiet-setup: 'True'
