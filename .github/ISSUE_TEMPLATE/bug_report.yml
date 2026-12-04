@@ -1,8 +1,9 @@
 name: Bug Report - Bug反馈
 description: Create a report to help us improve. - 反馈问题，帮助我们改进
 title: "[Bug] "
+type: Bug
 labels:
-  - 🐛 bug
+  - 🐛 Bug
 
 body:
   - type: markdown
@@ -38,8 +39,8 @@ body:
     attributes:
       label: Mod Loader - 模组加载器
       options:
-        - Forge
         - NeoForge
+        - Forge
         - Fabric
         - Quilt
     validations:
@@ -50,8 +51,8 @@ body:
     attributes:
       label: Version Details - 版本信息
       description: |
-        What version of Mod do you use?
-        你使用的 Mod 版本是什么
+        What version of this mod do you use? Please check if your version number format is `x.x.x`, `x.x.x+build.x`, `x.x.x+snapshot.x` or `x.x.x+hotfix.x`. If it is `x.x.x+pr.x`, please go to the corresponding `Pull Request` for feedback.
+        你使用的本模组版本是什么？请检查你的版本号格式是否为 `x.x.x`、`x.x.x+build.x`、`x.x.x+snapshot.x` 或 `x.x.x+hotfix.x`，如果为 `x.x.x+pr.x`，请前往对应的 `Pull Request` 进行反馈。
       placeholder: Mod version
     validations:
       required: true
@@ -61,8 +62,8 @@ body:
     attributes:
       label: Existing behavior - 现有行为
       description: |
-        Please describe the problem you have encountered carefully.
-        请仔细描述你所遇到的问题。
+        Please describe the problem you have encountered carefully. Log and crash-report please upload to mclo.gs, and paste the link from the address bar here. Do not upload files or directly paste into the text.
+        请仔细描述你所遇到的问题。log 与 crash-report 请上传至 [mclo.gs](https://mclo.gs/) ，并将地址栏中的链接复制到这里，请勿上传文件或直接粘贴至正文中。
     validations:
       required: true
 
@@ -89,12 +90,9 @@ body:
   - type: checkboxes
     id: know
     attributes:
-      label: This issue is unique - 这个issue是唯一的
+      label: Checks - 检查项
       options:
-        - label: I have searched the issue tracker and confirmed that there is no identical issue. 我已经搜索问题追踪器并且确认没有相同的 Issue。
-          required: true
-        - label: I admit that I previously checked all options without thorough verification and directly submitted this Issue, and I agree that it can be closed directly. 我承认此前未充分核实便勾选了所有选项并直接提交此 Issue ，且同意该 Issue 可被直接关闭。
-        - label: I confirm that I am currently using the latest snapshot or LTS version of the mod. If not, this issue can be closed directly. 我确认当前使用的是模组的最新快照版本或 LTS 版本，若非如此，此 Issue 可被直接关闭。
-          required: true
+        - label: I confirm that I am currently using the latest snapshot or LTS version of this mod. If not, this issue can be closed directly. 我确认当前使用的是本模组的最新快照版本或 LTS 版本，若非如此，此 Issue 可被直接关闭。
         - label: I promise to provide a detailed description of the encountered issue, along with relevant logs and screenshots, rather than offering incomplete or vague information. 我承诺将详细描述遇到的问题，并提供相关日志与截图，而非提供不完整或模糊的信息。
-          required: true
+        - label: I admit that I previously checked all options without thorough verification and directly submitted this Issue, and I agree that it can be closed directly. 我承认此前未充分核实便勾选了所有选项并直接提交此 Issue ，且同意该 Issue 可被直接关闭。
+        - label: I have searched the issue tracker and confirmed that there is no identical issue. 我已经搜索问题追踪器并且确认没有相同的 Issue。

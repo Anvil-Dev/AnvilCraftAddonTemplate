@@ -23,7 +23,7 @@ if (buildTypeEnv == "pr") {
 }
 def githubRef = System.getenv("GITHUB_REF")
 if (githubRef != null && githubRef.startsWith("refs/tags/")) {
-    version = githubRef.substring(githubRef.lastIndexOf('/') + 1)
+    version = githubRef.substring(githubRef.lastIndexOf('/') + 1).replaceFirst(/^v/, '')
 } else {
     version = "${mod_version}" + (buildNumber != null ? "+${buildType}.${buildNumber}" : "")
 }
@@ -36,9 +36,14 @@ apply from: "$rootDir/gradle/scripts/publishing.gradle"
 apply from: "$rootDir/gradle/scripts/resources.gradle"
 apply from: "$rootDir/dependencies.gradle"
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(java_version)
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    exclude '.cache'
+}
+
+compileJava.options.encoding = 'UTF-8'
 
 idea {
     module {

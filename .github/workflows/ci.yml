@@ -5,7 +5,11 @@ on:
     branches:
       - releases/**
       - dev/**
+      - java/**
+      - kotlin/**
     paths:
+      - .github/scripts/**
+      - .github/workflows/**
       - src/**
       - gradle/**
       - build.gradle
@@ -16,25 +20,24 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      BUILD_TYPE: snapshot
-      VERSION_TYPE: alpha
     steps:
       - name: checkout
         uses: actions/checkout@v4
+
+      - name: 校验 CI 版本判定脚本
+        run: python3 -m unittest discover -s .github/scripts
+
+      - name: 判定 CI 构建版本号与发布类型
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/ci_version.py
 
       - name: Read Properties
         id: 'properties'
         uses: christian-draeger/read-properties@1.1.1
         with:
           path: gradle.properties
-          properties: 'mod_id mod_name java_version upload'
-
-      - name: Setup Java ${{ steps.properties.outputs.java_version }}
-        uses: actions/setup-java@v3.6.0
-        with:
-          distribution: zulu
-          java-version: ${{ steps.properties.outputs.java_version }}
+          properties: 'mod_id mod_name java_version modrinth_id curseforge_id upload'
 
       - name: Read Versions
         id: versions
@@ -43,8 +46,16 @@ jobs:
           file: gradle/libs.versions.toml
           fields: |
             versions.minecraft
-            versions.neoforge
+            versions.neoForge
+            versions.anvillib
             versions.anvilcraft
+            versions.ageratum
+
+      - name: Setup Java ${{ steps.properties.outputs.java_version }}
+        uses: actions/setup-java@v3.6.0
+        with:
+          distribution: zulu
+          java-version: ${{ steps.properties.outputs.java_version }}
 
       - name: make gradle wrapper executable
         if: ${{ runner.os != 'Windows' }}
@@ -69,7 +80,7 @@ jobs:
           path: build/libs/${{ steps.properties.outputs.mod_id }}-neoforge-${{ steps.version.outputs.version }}.jar
 
       - name: Publish to maven
-        if: ${{ steps.properties.outputs.upload }}
+        if: ${{ steps.properties.outputs.upload == 'true' }}
         run: ./gradlew publish
         env:
           MAVEN_URL: ${{ secrets.MAVEN_URL }}
@@ -81,10 +92,43 @@ jobs:
         uses: Anvil-Dev/dedicated-server-launch-test@universal
         continue-on-error: false
         with:
-          mod_loader: neoforge
-          loader_version: ${{ steps.versions.outputs.versions_neoforge }}
-          mods: build/libs/${{ steps.properties.outputs.mod_id }}-neoforge-${{ steps.version.outputs.version }}.jar
+          mods: |
+            build/libs/${{ steps.properties.outputs.mod_id }}-neoforge-${{ steps.version.outputs.version }}.jar
+          minecraft_version: ${{ steps.versions.outputs.versions_minecraft }}
+          mod_loader: 'neoforge'
+          loader_version: ${{ steps.versions.outputs.versions_neoForge }}
           maven-repos: |
             https://server.cjsah.net:1002/maven/releases/
           maven-mods: |
-            dev.dubhe:anvilcraft-neoforge-1.21.1:${{ steps.versions.outputs.versions_anvilcraft }}
+            dev.anvilcraft.lib:anvillib-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_anvillib }}
+            dev.anvilcraft.resource:ageratum-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_ageratum }}
+            dev.dubhe:anvilcraft-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_anvilcraft }}
+          quiet-setup: 'True'
+
+      - name: publish neoforge mc mod
+        uses: Kir-Antipov/mc-publish@v3.3
+        if: ${{ steps.properties.outputs.upload == 'true' }}
+        continue-on-error: true
+        with:
+          name: "${{ steps.properties.outputs.mod_name }} For NeoForge v${{ steps.version.outputs.version }}"
+          version: ${{ steps.version.outputs.version }}
+          game-versions: ${{ steps.versions.outputs.versions_minecraft }}
+          version-type: ${{ env.VERSION_TYPE }}
+          java: ${{ steps.properties.outputs.java_version }}
+          fail-mode: skip
+          changelog: Early test version, please download and play with caution. 早期测试版本，请谨慎下载游玩
+          dependencies: |
+            anvilcraft(required){modrinth:vuISAWPc}{curseforge:986251}
+            anvil-lib(required){modrinth:nKAcAL9b}{curseforge:1484302}
+            ageratum(required){modrinth:9YApuDd3}{curseforge:1500610}
+
+          modrinth-id: ${{ steps.properties.outputs.modrinth_id }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          modrinth-featured: true
+
+          curseforge-id: ${{ steps.properties.outputs.curseforge_id }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+
+          files: |
+            build/libs/${{ steps.properties.outputs.mod_id }}-neoforge-${{ steps.version.outputs.version }}.jar
+            build/libs/${{ steps.properties.outputs.mod_id }}-neoforge-${{ steps.version.outputs.version }}-sources.jar

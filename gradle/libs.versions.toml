@@ -1,11 +1,11 @@
 [versions]
 minecraft = "1.21.1"
-neoForge = "21.1.241"
-anvillib = "2.0.0+snapshot.+"
-anvilcraft = "1.6.0+snapshot.+"
-ageratum = "0.0.1+build.+"
-modDevGradle = "2.0.142"
-lombok = "8.7.1"
+neoForge = "21.1.263"
+anvillib = "2.0.1+snapshot.714"
+anvilcraft = "1.6.1+build.3128"
+ageratum = "1.0.0"
+modDevGradle = "2.0.147"
+lombok = "9.2.0"
 
 [libraries]
 anvillib = { group = "dev.anvilcraft.lib", name = "anvillib-neoforge-1.21.1", version.ref = "anvillib" }
