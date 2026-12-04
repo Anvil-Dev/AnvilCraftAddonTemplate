@@ -103,7 +103,7 @@ jobs:
             https://thedarkcolour.github.io/KotlinForForge/
           maven-mods: |
             thedarkcolour:kotlinforforge-neoforge:${{ steps.versions.outputs.versions_kotlinforforge }}
-            dev.anvilcraft.lib:anvillib-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_anvillib }}
+            dev.anvilcraft.lib:anvillib-neoforge-26.1:${{ steps.versions.outputs.versions_anvillib }}
             dev.anvilcraft.resource:ageratum-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_ageratum }}
             dev.dubhe:anvilcraft-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_anvilcraft }}
           quiet-setup: 'True'

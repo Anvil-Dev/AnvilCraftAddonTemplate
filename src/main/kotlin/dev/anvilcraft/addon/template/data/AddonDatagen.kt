@@ -12,7 +12,12 @@ class AddonDatagen {
     companion object {
         @SubscribeEvent
         @JvmStatic
-        fun gatherData(event: GatherDataEvent) {
+        fun gatherData(event: GatherDataEvent.Client) {
+        }
+
+        @SubscribeEvent
+        @JvmStatic
+        fun gatherData(event: GatherDataEvent.Server) {
         }
 
         /**

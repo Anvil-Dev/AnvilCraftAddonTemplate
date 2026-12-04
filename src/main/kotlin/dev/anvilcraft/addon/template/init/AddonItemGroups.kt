@@ -11,13 +11,13 @@ import java.util.function.Supplier
 
 class AddonItemGroups {
     companion object {
-        val DEFERRED_REGISTER: DeferredRegister<CreativeModeTab?> = DeferredRegister.create<CreativeModeTab>(
+        val DEFERRED_REGISTER: DeferredRegister<CreativeModeTab> = DeferredRegister.create(
             Registries.CREATIVE_MODE_TAB,
             AnvilCraftAddonTemplate.MOD_ID
         )
 
-        val ADDON_ITEMS: DeferredHolder<CreativeModeTab?, CreativeModeTab?> =
-            DEFERRED_REGISTER.register<CreativeModeTab?>(
+        val ADDON_ITEMS: DeferredHolder<CreativeModeTab, CreativeModeTab> =
+            DEFERRED_REGISTER.register(
                 "addon_items",
                 Supplier {
                     CreativeModeTab.builder()
@@ -30,7 +30,7 @@ class AddonItemGroups {
                                 "AnvilCraft: Addon Template"
                             )
                         )
-                        .withTabsBefore(ModItemGroups.ANVILCRAFT_BUILD_BLOCK.id)
+                        .withTabsBefore(ModItemGroups.ANVILCRAFT_BUILDING_BLOCKS.id)
                         .build()
                 }
             )
