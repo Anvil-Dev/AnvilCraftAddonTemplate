@@ -1,10 +1,10 @@
 plugins {
-    id 'org.jetbrains.kotlin.jvm' version '2.0.0'
+    alias libs.plugins.kotlinJvm
     id 'maven-publish'
     id 'idea'
     alias libs.plugins.modDevGradle
     alias libs.plugins.lombok
-    id "org.jetbrains.kotlin.plugin.lombok" version '2.1.21'
+    alias libs.plugins.kotlinLombok
 }
 
 String buildType
@@ -24,7 +24,7 @@ if (buildTypeEnv == "pr") {
 }
 def githubRef = System.getenv("GITHUB_REF")
 if (githubRef != null && githubRef.startsWith("refs/tags/")) {
-    version = githubRef.substring(githubRef.lastIndexOf('/') + 1)
+    version = githubRef.substring(githubRef.lastIndexOf('/') + 1).replaceFirst(/^v/, '')
 } else {
     version = "${mod_version}" + (buildNumber != null ? "+${buildType}.${buildNumber}" : "")
 }
@@ -37,9 +37,18 @@ apply from: "$rootDir/gradle/scripts/publishing.gradle"
 apply from: "$rootDir/gradle/scripts/resources.gradle"
 apply from: "$rootDir/dependencies.gradle"
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(java_version)
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+kotlin {
+    jvmToolchain(java_version.toInteger())
+}
+
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    exclude '.cache'
+}
+
+compileJava.options.encoding = 'UTF-8'
 
 idea {
     module {
@@ -50,10 +59,4 @@ idea {
 
 lombok {
     version = "1.18.34"
-}
-repositories {
-    mavenCentral()
-}
-dependencies {
-    testImplementation 'org.jetbrains.kotlin:kotlin-test'
 }

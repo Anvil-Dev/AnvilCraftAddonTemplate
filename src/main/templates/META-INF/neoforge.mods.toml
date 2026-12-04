@@ -75,15 +75,29 @@ side = "BOTH"
 [[dependencies."${mod_id}"]]
 modId = "kotlinforforge"
 type = "required"
-versionRange = "*"
+versionRange = "[5.13.0,)"
 ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "anvillib"
+type = "required"
+versionRange = "[2.0.0,)"
+ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "anvilcraft"
 type = "required"
-versionRange = "[1.5.0,)"
-ordering = "NONE"
+versionRange = "[1.6.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "ageratum"
+type = "required"
+versionRange = "[1.0.0,)"
+ordering = "AFTER"
 side = "BOTH"
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
