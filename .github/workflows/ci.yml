@@ -100,12 +100,12 @@ jobs:
           loader_version: ${{ steps.versions.outputs.versions_neoForge }}
           maven-repos: |
             https://server.cjsah.net:1002/maven/releases/
-            https://thedarkcolour.github.io/KotlinForForge/
           maven-mods: |
-            thedarkcolour:kotlinforforge-neoforge:${{ steps.versions.outputs.versions_kotlinforforge }}
             dev.anvilcraft.lib:anvillib-neoforge-26.1:${{ steps.versions.outputs.versions_anvillib }}
             dev.anvilcraft.resource:ageratum-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_ageratum }}
             dev.dubhe:anvilcraft-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_anvilcraft }}
+          extra-mods: |
+            kotlin-for-forge:${{ steps.versions.outputs.versions_kotlinforforge }}
           quiet-setup: 'True'
 
       - name: publish neoforge mc mod
@@ -124,7 +124,7 @@ jobs:
             anvilcraft(required){modrinth:vuISAWPc}{curseforge:986251}
             anvil-lib(required){modrinth:nKAcAL9b}{curseforge:1484302}
             ageratum(required){modrinth:9YApuDd3}{curseforge:1500610}
-            kotlin-for-forge(required){modrinth:ordsPCFz}{curseforge:351264}
+            kotlin-for-forge(required){modrinth:ordsPcFz}{curseforge:351264}
 
           modrinth-id: ${{ steps.properties.outputs.modrinth_id }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
