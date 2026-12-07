@@ -98,7 +98,7 @@ jobs:
             anvilcraft(required){modrinth:vuISAWPc}{curseforge:986251}
             anvil-lib(required){modrinth:nKAcAL9b}{curseforge:1484302}
             ageratum(required){modrinth:9YApuDd3}{curseforge:1500610}
-            kotlin-for-forge(required){modrinth:ordsPCFz}{curseforge:351264}
+            kotlin-for-forge(required){modrinth:ordsPcFz}{curseforge:351264}
 
           files: |
             build/libs/${{ steps.properties.outputs.mod_id }}-neoforge-${{ steps.version.outputs.version }}.jar

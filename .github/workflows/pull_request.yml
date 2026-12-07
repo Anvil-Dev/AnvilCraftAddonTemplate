@@ -88,10 +88,10 @@ jobs:
           loader_version: ${{ steps.versions.outputs.versions_neoForge }}
           maven-repos: |
             https://server.cjsah.net:1002/maven/releases/
-            https://thedarkcolour.github.io/KotlinForForge/
           maven-mods: |
-            thedarkcolour:kotlinforforge-neoforge:${{ steps.versions.outputs.versions_kotlinforforge }}
             dev.anvilcraft.lib:anvillib-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_anvillib }}
             dev.anvilcraft.resource:ageratum-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_ageratum }}
             dev.dubhe:anvilcraft-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_anvilcraft }}
+          extra-mods: |
+            kotlin-for-forge:${{ steps.versions.outputs.versions_kotlinforforge }}
           quiet-setup: 'True'
